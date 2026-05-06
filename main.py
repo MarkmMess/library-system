@@ -1,5 +1,5 @@
 from library import *
-from models import Book
+from models import Book, Finder
 from utils import handler_errors
 
 
@@ -56,10 +56,10 @@ def find_by():
     author_year = input('Enter 1 if search by author and 2 if search by year: ')
     if author_year == '1':
         author = input("Enter author name: ")
-        print(library.find_from(author=True, data=author))
+        print(library.find_from(Finder(author=True, data=author)))
     if author_year == '2':
         year = input("Enter year: ")
-        print(library.find_from(year=True, data=year))
+        print(library.find_from(Finder(year=True, data=year)))
 
 funcs = {
     1: add_book,
