@@ -12,3 +12,9 @@ class Book:
 
     def __copy__(self):
         return Book(self.isbn, self.title, self.author, self.year, self.available)
+
+class Finder:
+    def __init__(self, author=None, data=None, year=None, ):
+        self.author = author
+        self.data = data
+        self.year = year
