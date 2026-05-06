@@ -1,5 +1,5 @@
 from library import Library
-from models import Book
+from models import Book, Finder
 
 import pytest
 
@@ -40,25 +40,25 @@ class Test:
             library.return_book(2)
 
     def test_find_from_year(self):
-        result = library.find_from(None, 'year',self.data['year'])
+        result = library.find_from(Finder(year=True, data=self.data['year']))
         assert result == ['1234']
 
     def test_find_from_author(self):
-        result = library.find_from('author', None,self.data['author'])
+        result = library.find_from(Finder(author=True, data=self.data['author']))
         assert result == ['1234']
 
     def test_find_from_years(self):
         library.__setitem__('222', Book('222', '222', '222', '2008'))
-        result = library.find_from(None, 'years',self.data['year'])
+        result = library.find_from(Finder(year=True, data=self.data['year']))
         assert result == ['1234', '222']
 
     def test_find_from_year_error(self):
         with pytest.raises(ValueError):
-            library.find_from(None, 'year', '9999')
+            library.find_from(Finder(year=True, data='9999'))
 
     def test_find_from_author_error(self):
         with pytest.raises(ValueError):
-            library.find_from('labuba', None, '9999')
+            library.find_from(Finder(author=True, data='9999'))
 
 
     def test_delete(self):
