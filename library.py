@@ -1,4 +1,5 @@
 from database import *
+from models import *
 
 not_found = ValueError('book not found')
 
@@ -55,15 +56,15 @@ class Library:
             update_book_status(isbn, self.books[isbn].available)
             return self.books[isbn]
 
-    def find_from(self, author=None, year=None, data=None):
+    def find_from(self, find: Finder):
         result = []
-        if author:
+        if find.author:
             for isbn in self.books:
-                if self.books[isbn].author == data:
+                if self.books[isbn].author == find.data:
                     result.append(isbn)
-        elif year:
+        elif find.year:
             for isbn in self.books:
-                if self.books[isbn].year == data:
+                if self.books[isbn].year == find.data:
                     result.append(isbn)
         if result:
             return result
