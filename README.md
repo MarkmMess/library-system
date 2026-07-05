@@ -36,7 +36,7 @@ No external dependencies required. Uses Python standard library only.
 Clone the repository:
 
 ```bash
-git clone https://github.com/username/library-system.git
+git clone https://github.com/MarkmMess/library-system.git
 cd library-system
 ```
 
